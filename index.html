@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>IBRASS AI STUDIO — AI Story & Video Creator</title>
+<style>
+:root{--bg:#070b14;--panel:#101827;--panel2:#0b1321;--line:#20324b;--blue:#1677ff;--cyan:#42b7ff;--text:#f4f7ff;--muted:#9aabc4;--green:#43d9a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#10264a 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1200px)/2));background:#090f1bdf;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.logo{font-weight:900;letter-spacing:1.2px;font-size:19px}.logo span,.accent{color:var(--cyan)}.online{font-size:12px;color:var(--green)}
+main{max-width:1200px;margin:auto;padding:28px 20px 50px}.hero{padding:35px 0 28px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,55px);line-height:1.04;margin:12px 0}.hero p{color:var(--muted);line-height:1.7;max-width:650px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:linear-gradient(145deg,#111d30,#0d1523);border:1px solid var(--line);border-radius:17px;padding:22px;margin-bottom:18px;box-shadow:0 12px 35px #0002}.panel h2{font-size:18px;margin:0 0 17px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+label{display:block;color:#c3d0e3;font-size:12px;margin:14px 0 7px}input,textarea,select{width:100%;background:#080f1b;border:1px solid #2a3e5b;color:var(--text);border-radius:9px;padding:12px 13px;font:inherit;font-size:14px;outline:none}textarea{min-height:125px;resize:vertical;line-height:1.6}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer;color:white;transition:.18s}button:hover{filter:brightness(1.13);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait;transform:none}.primary{background:linear-gradient(110deg,#1264ef,#20a4ff)}.secondary{background:#1b2d47;border:1px solid #314968}.danger{background:#3b1e2c;color:#ffb2c1}.wide{width:100%;margin-top:16px}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.row button{font-size:12px}.preview{min-height:245px;border:1px dashed #355477;border-radius:13px;background:radial-gradient(ellipse at center,#173d6a,#0a1424 65%);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#c2ddff;overflow:hidden}.preview img,.preview video{max-width:100%;max-height:440px;border-radius:9px}.preview video{width:100%}.scene{background:#091321;border:1px solid #263b58;border-radius:12px;padding:16px;margin:12px 0}.scene h3{color:#68bdff;font-size:15px;margin:0 0 12px}.scene p{font-size:13px;color:#c6d2e3;line-height:1.65;margin:7px 0;white-space:pre-wrap}.scene .tag{color:#7fa5d1;font-size:10px;font-weight:800;letter-spacing:1px}.scene-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.scene-actions button{font-size:11px;padding:9px 11px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feature{background:#091321;border:1px solid var(--line);border-radius:11px;padding:14px}.feature b{display:block;font-size:12px;margin:8px 0 5px}.feature span{font-size:11px;color:var(--muted);line-height:1.4}.status{font-size:12px;color:var(--green);min-height:18px;margin-top:10px}.notice{border:1px solid #344b68;background:#0a1525;padding:12px;border-radius:10px;color:#afc1d9;font-size:12px;line-height:1.6;margin-top:12px}.empty{color:var(--muted);font-size:13px;padding:10px 0}footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}header{padding:0 17px}.panel{padding:17px}main{padding:20px 14px 35px}}
+</style>
+</head>
+<body>
+<header><div class="logo">IBRASS <span>AI STUDIO</span></div><div class="online">● CREATIVE STUDIO</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">YOUR AI FILMMAKING WORKSPACE</div>
+<h1>Turn your ideas into<br><span class="accent">cinematic stories.</span></h1>
+<p>Write a story, split it into scenes, prepare visual prompts, add narration and export your script. Connect image and video AI services to generate finished media.</p>
+</section>
+
+<div class="grid">
+<section class="panel">
+<h2>✦ Create a story</h2>
+<label for="title">Story title</label><input id="title" maxlength="100" placeholder="e.g. The Last Promise">
+<label for="idea">Describe your story idea</label><textarea id="idea" placeholder="Describe the main character, setting, problem and what happens..."></textarea>
+<label for="genre">Genre</label><select id="genre"><option>Action</option><option>Adventure</option><option>Drama</option><option>Comedy</option><option>Fantasy</option><option>Mystery</option><option>Science Fiction</option><option>Family</option></select>
+<label for="sceneCount">Number of scenes</label><select id="sceneCount"><option value="3">3 scenes</option><option value="5" selected>5 scenes</option><option value="8">8 scenes</option><option value="10">10 scenes</option></select>
+<button class="primary wide" id="storyBtn">✦ Generate my story</button>
+<div class="status" id="storyStatus" aria-live="polite"></div>
+<div class="notice">Without an AI API key, this page creates a sample storyboard locally. Add your server-side AI configuration to generate original AI-written scripts.</div>
+</section>
+
+<section class="panel">
+<h2>▣ Video preview</h2>
+<div class="preview" id="preview"><div><div style="font-size:42px">▶</div><b>Your video preview</b><p class="muted">Generated video will appear here when a video provider is connected.</p></div></div>
+<div class="row"><button class="primary" id="fullVideoBtn">Generate full video</button><button class="secondary" id="downloadVideoBtn">Download video</button></div>
+<p class="muted" style="margin-top:12px">Video generation requires a compatible video API. This starter project does not pretend to generate a video when no provider is connected.</p>
+</section>
+</div>
+
+<section class="panel">
+<h2>▤ Scene-by-scene storyboard</h2>
+<div id="scenes" class="empty">Your scenes will appear here after you generate a story.</div>
+<div class="row"><button class="secondary" id="scriptBtn">↓ Download script (.txt)</button><button class="secondary" id="storyboardBtn">↓ Download storyboard (.json)</button><button class="danger" id="clearBtn">Clear project</button></div>
+</section>
+
+<section class="panel">
+<h2>✧ Creative tools</h2>
+<div class="feature-grid">
+<div class="feature">✍️<b>Story generator</b><span>Develop a story idea into a script.</span></div>
+<div class="feature">🎞️<b>Scene builder</b><span>Keep scenes in story order.</span></div>
+<div class="feature">🖼️<b>AI images</b><span>Generate visual references for scenes.</span></div>
+<div class="feature">🎥<b>AI videos</b><span>Turn scene prompts into video clips.</span></div>
+<div class="feature">🎙️<b>Voice narration</b><span>Speak the script with browser voices.</span></div>
+<div class="feature">📦<b>Export</b><span>Save scripts and generated media.</span></div>
+</div>
+</section>
+
+
+<section class="panel" id="imageUploadPanel">
+<h2>🖼️ Upload character & reference images</h2>
+<p class="muted">Add a character photo, background, or visual reference. These previews stay in this browser until a secure cloud-storage service is connected.</p>
+<div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div><label for="characterUpload">Character image</label><input id="characterUpload" type="file" accept="image/png,image/jpeg,image/webp"></div>
+  <div><label for="backgroundUpload">Background image</label><input id="backgroundUpload" type="file" accept="image/png,image/jpeg,image/webp"></div>
+</div>
+<label for="referenceUpload">Additional reference image</label><input id="referenceUpload" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+<div id="imageGallery" class="feature-grid" style="margin-top:14px"></div>
+<p class="muted" id="uploadStatus">Supported formats: JPG, PNG and WEBP. Maximum 8 MB per image.</p>
+</section>
+
+<section class="panel">
+<h2>🎙 Voice narration</h2>
+<label for="narration">Narration text</label><textarea id="narration" placeholder="Your scene narration will appear here. You can also type your own text."></textarea>
+<label for="voiceSelect">Available voice</label><select id="voiceSelect"><option value="">Default browser voice</option></select>
+<div class="row"><button class="primary" id="speakBtn">▶ Play narration</button><button class="secondary" id="stopBtn">■ Stop</button></div>
+<p class="muted" style="margin-top:10px">Uses speech voices available on your device/browser. Voice availability depends on your device.</p>
+</section>
+
+<section class="panel" id="accountPanel" style="margin-top:18px">
+<h2>👤 Account & Monthly Access</h2>
+<div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div><label>Email</label><input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+  <div><label>Password</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="At least 10 characters"></div>
+</div>
+<div class="row">
+  <button class="primary" id="registerBtn" type="button">Create account</button>
+  <button class="secondary" id="loginBtn" type="button">Sign in</button>
+  <button class="secondary" id="logoutBtn" type="button">Sign out</button>
+</div>
+<p class="muted" id="accountStatus" aria-live="polite">Sign in or create an account to access your free video allowance.</p>
+<div class="row"><button class="primary" id="subscribeBtn" type="button">Start monthly subscription</button><button class="secondary" id="refreshAccountBtn" type="button">Refresh access</button></div>
+<p class="muted">One free video generation is available per account. After it is used, an active monthly subscription is required. Subscription billing must be configured by the site operator.</p>
+</section>
+
+</main>
+<footer>© <span id="year"></span> IBRASS AI STUDIO · Create. Imagine. Inspire.</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let project = {title:"", genre:"", idea:"", scenes:[]};
+
+function sampleScenes(idea, genre, count) {
+  const beats = [
+    ["The Beginning","Introduce the main character, the setting and the ordinary world before the story changes."],
+    ["The Unexpected Event","An unexpected discovery or event interrupts the character's life and creates a new goal."],
+    ["The Challenge","The character faces obstacles, meets important allies and learns what is at stake."],
+    ["The Turning Point","A revelation changes the character's understanding of the problem. The stakes become higher."],
+    ["The Final Choice","The character makes a difficult decision and faces the central challenge."],
+    ["The Aftermath","The consequences become clear and the character begins to understand how much has changed."],
+    ["A New Problem","A final clue hints that the journey may not be completely over."],
+    ["The Reveal","A hidden connection is revealed, bringing earlier story details together."],
+    ["The Climax","The character uses what they have learned to resolve the main conflict."],
+    ["The Ending","The story closes with an emotional, satisfying moment."]
+  ];
+  return Array.from({length:count},(_,i)=>{
+    const [name,beat]=beats[i] || ["A New Chapter","The story moves forward."];
+    return {
+      heading:`Scene ${i+1}: ${name}`,
+      description:`${beat}\n\nStory idea: ${idea}`,
+      visual:`Cinematic ${genre.toLowerCase()} film still. Show the key moment of this scene with expressive characters, a clear setting, dramatic but natural lighting, detailed composition, consistent character appearance.`,
+      dialogue:`MAIN CHARACTER: We have come too far to give up now.`,
+      narration:`${beat} The story continues.`
+    };
+  });
+}
+
+function safeText(tag,text,className){
+  const el=document.createElement(tag); el.textContent=text;
+  if(className) el.className=className;
+  return el;
+}
+function renderScenes(){
+  const wrap=$("scenes"); wrap.replaceChildren();
+  if(!project.scenes.length){wrap.className="empty";wrap.textContent="Your scenes will appear here after you generate a story.";return;}
+  wrap.className="";
+  project.scenes.forEach((s,i)=>{
+    const card=document.createElement("article");card.className="scene";
+    card.append(safeText("h3",s.heading));
+    card.append(safeText("div","STORY","tag"),safeText("p",s.description));
+    card.append(safeText("div","VISUAL PROMPT","tag"),safeText("p",s.visual));
+    card.append(safeText("div","DIALOGUE","tag"),safeText("p",s.dialogue));
+    const actions=document.createElement("div");actions.className="scene-actions";
+    const imageBtn=safeText("button","🖼 Generate image");imageBtn.className="secondary";imageBtn.onclick=()=>requestMedia("/api/image",i,"image");
+    const videoBtn=safeText("button","🎥 Generate clip");videoBtn.className="secondary";videoBtn.onclick=()=>requestMedia("/api/video",i,"video");
+    const voiceBtn=safeText("button","🎙 Narrate");voiceBtn.className="secondary";voiceBtn.onclick=()=>{ $("narration").value=s.narration+" "+s.dialogue; speak(); };
+    actions.append(imageBtn,videoBtn,voiceBtn);card.append(actions);wrap.append(card);
+  });
+  $("narration").value=project.scenes.map(s=>s.narration+"\n"+s.dialogue).join("\n\n");
+}
+
+async function generateStory(){
+  const idea=$("idea").value.trim(),title=$("title").value.trim()||"Untitled Story",genre=$("genre").value,count=Number($("sceneCount").value);
+  if(!idea){alert("Please describe your story idea first.");$("idea").focus();return;}
+  const btn=$("storyBtn");btn.disabled=true;btn.textContent="Creating story…";$("storyStatus").textContent="";
+  try{
+    const res=await fetch("/api/story",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,idea,genre,count})});
+    if(!res.ok) throw new Error("AI story service is not configured.");
+    const data=await res.json();
+    if(!Array.isArray(data.scenes)||!data.scenes.length) throw new Error("The AI service returned no scenes.");
+    project={title,genre,idea,scenes:data.scenes};
+    $("storyStatus").textContent="AI story generated successfully.";
+  }catch(err){
+    project={title,genre,idea,scenes:sampleScenes(idea,genre,count)};
+    $("storyStatus").textContent="Sample storyboard created. Connect an AI provider for original AI-written scenes.";
+  }finally{renderScenes();btn.disabled=false;btn.textContent="✦ Generate my story";}
+}
+
+async function requestMedia(endpoint,index,type){
+  if(!project.scenes.length){alert("Generate a story first.");return;}
+  const payload={title:project.title,genre:project.genre,scenes:index===null?project.scenes:[project.scenes[index]]};
+  try{
+    const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(data.error||"No media provider is connected.");
+    if(!data.url) throw new Error("The provider did not return a media URL.");
+    showMedia(data.url,type);
+  }catch(err){alert(type.toUpperCase()+" generation unavailable: "+err.message);}
+}
+function showMedia(url,type){
+  const preview=$("preview");preview.replaceChildren();
+  const media=document.createElement(type==="image"?"img":"video");media.src=url;media.controls=type==="video";media.alt=type==="image"?"Generated scene":"Generated video";
+  if(type==="video")media.setAttribute("playsinline","");
+  preview.append(media);
+}
+function downloadURL(url,name){
+  const a=document.createElement("a");a.href=url;a.download=name;a.target="_blank";document.body.append(a);a.click();a.remove();
+}
+function downloadText(text,name,mime="text/plain"){
+  const url=URL.createObjectURL(new Blob([text],{type:mime}));
+  downloadURL(url,name);setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function scriptText(){
+  return `${project.title}\nGenre: ${project.genre}\n\n`+project.scenes.map(s=>`${s.heading}\n\nSTORY:\n${s.description}\n\nVISUAL PROMPT:\n${s.visual}\n\nDIALOGUE:\n${s.dialogue}\n`).join("\n------------------------------\n\n");
+}
+function downloadScript(){if(!project.scenes.length)return alert("Generate a story first.");downloadText(scriptText(),"ibrass-story-script.txt");}
+function downloadStoryboard(){if(!project.scenes.length)return alert("Generate a story first.");downloadText(JSON.stringify(project,null,2),"ibrass-storyboard.json","application/json");}
+function downloadVideo(){
+  const video=$("preview").querySelector("video");
+  if(!video||!video.src){alert("Generate a video with a connected video provider first.");return;}
+  downloadURL(video.src,"ibrass-ai-video.mp4");
+}
+function clearProject(){
+  if(!confirm("Clear the current story and scenes?"))return;
+  project={title:"",genre:"",idea:"",scenes:[]};$("title").value="";$("idea").value="";$("narration").value="";$("storyStatus").textContent="";renderScenes();
+  $("preview").innerHTML='<div><div style="font-size:42px">▶</div><b>Your video preview</b><p class="muted">Generated video will appear here when a video provider is connected.</p></div>';
+}
+function loadVoices(){
+  if(!("speechSynthesis" in window))return;
+  const select=$("voiceSelect"),selected=select.value;
+  select.replaceChildren(new Option("Default browser voice",""));
+  speechSynthesis.getVoices().forEach(v=>select.add(new Option(`${v.name} (${v.lang})`,v.name)));
+  select.value=selected;
+}
+function speak(){
+  const text=$("narration").value.trim();if(!text)return alert("Enter narration text first.");
+  if(!("speechSynthesis" in window))return alert("Speech narration is not supported by this browser.");
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+  const voice=speechSynthesis.getVoices().find(v=>v.name===$("voiceSelect").value);if(voice)u.voice=voice;
+  u.rate=.95;speechSynthesis.speak(u);
+}
+$("storyBtn").addEventListener("click",generateStory);
+$("fullVideoBtn").addEventListener("click",()=>requestMedia("/api/video",null,"video"));
+$("downloadVideoBtn").addEventListener("click",downloadVideo);
+$("scriptBtn").addEventListener("click",downloadScript);
+$("storyboardBtn").addEventListener("click",downloadStoryboard);
+$("clearBtn").addEventListener("click",clearProject);
+$("speakBtn").addEventListener("click",speak);
+$("stopBtn").addEventListener("click",()=>{if("speechSynthesis"in window)speechSynthesis.cancel();});
+$("year").textContent=new Date().getFullYear();
+if("speechSynthesis"in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+</script>
+
+<script>
+(() => {
+  const $id = id => document.getElementById(id);
+  let token = sessionStorage.getItem("ibrass_token") || "";
+  let account = null;
+  const setStatus = msg => { const el=$id("accountStatus"); if(el) el.textContent=msg; };
+  async function api(url, body) {
+    const headers={"Content-Type":"application/json"};
+    if(token) headers.Authorization="Bearer "+token;
+    const response=await fetch(url,{method:body?"POST":"GET",headers,body:body?JSON.stringify(body):undefined});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(data.error || "Request failed");
+    return data;
+  }
+  function updateAccount(user){
+    account=user;
+    if(!user){setStatus("Not signed in.");return;}
+    const access=user.freeVideoAvailable?"Your one free video is available.":user.subscriptionStatus==="active"?"Monthly subscription active.":"Your free video has been used. Subscribe to generate more videos.";
+    setStatus(`${user.email} — ${access}`);
+  }
+  async function register(){
+    try{const data=await api("/api/auth/register",{email:$id("accountEmail").value,password:$id("accountPassword").value});token=data.token;sessionStorage.setItem("ibrass_token",token);updateAccount(data.user);}
+    catch(e){setStatus(e.message);}
+  }
+  async function login(){
+    try{const data=await api("/api/auth/login",{email:$id("accountEmail").value,password:$id("accountPassword").value});token=data.token;sessionStorage.setItem("ibrass_token",token);updateAccount(data.user);}
+    catch(e){setStatus(e.message);}
+  }
+  async function refresh(){
+    try{const data=await api("/api/me");updateAccount(data.user);}
+    catch(e){token="";sessionStorage.removeItem("ibrass_token");updateAccount(null);setStatus(e.message);}
+  }
+  async function subscribe(){
+    if(!token)return setStatus("Please sign in before subscribing.");
+    try{const data=await api("/api/billing/checkout",{});if(data.authorization_url)location.href=data.authorization_url;}
+    catch(e){setStatus(e.message);}
+  }
+  function logout(){token="";account=null;sessionStorage.removeItem("ibrass_token");updateAccount(null);}
+  $id("registerBtn")?.addEventListener("click",register);
+  $id("loginBtn")?.addEventListener("click",login);
+  $id("logoutBtn")?.addEventListener("click",logout);
+  $id("subscribeBtn")?.addEventListener("click",subscribe);
+  $id("refreshAccountBtn")?.addEventListener("click",refresh);
+  if(token)refresh();
+})();
+</script>
+
+
+<script>
+(() => {
+  const ids=["characterUpload","backgroundUpload","referenceUpload"];
+  const gallery=document.getElementById("imageGallery");
+  const status=document.getElementById("uploadStatus");
+  const urls=[];
+  function showFiles(input){
+    for(const file of input.files||[]){
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type)){status.textContent="Please choose a JPG, PNG or WEBP image.";continue;}
+      if(file.size>8*1024*1024){status.textContent="Each image must be 8 MB or smaller.";continue;}
+      const url=URL.createObjectURL(file);urls.push(url);
+      const card=document.createElement("div");card.className="feature";
+      const img=document.createElement("img");img.src=url;img.alt=file.name;img.style.width="100%";img.style.height="130px";img.style.objectFit="cover";img.style.borderRadius="8px";
+      const name=document.createElement("span");name.textContent=file.name;name.style.display="block";name.style.marginTop="8px";
+      card.append(img,name);gallery.append(card);
+      status.textContent="Image preview added. Cloud upload is not connected yet.";
+    }
+    input.value="";
+  }
+  ids.forEach(id=>document.getElementById(id)?.addEventListener("change",e=>showFiles(e.target)));
+  window.addEventListener("beforeunload",()=>urls.forEach(URL.revokeObjectURL));
+})();
+</script>
+
+</body>
+</html>
